@@ -1,0 +1,122 @@
+#include <stdio.h>
+
+void readMatrix(int m[10][10], int r, int c)
+{
+    int i, j;
+    printf("Enter %d elements:\n", r * c);
+    for (i = 0; i < r; i++)
+        for (j = 0; j < c; j++)
+            scanf("%d", &m[i][j]);
+}
+
+void printMatrix(int m[10][10], int r, int c)
+{
+    int i, j;
+    for (i = 0; i < r; i++)
+    {
+        for (j = 0; j < c; j++)
+            printf("%d\t", m[i][j]);
+        printf("\n");
+    }
+}
+
+void addMatrix(int a[10][10], int b[10][10], int sum[10][10], int r, int c)
+{
+    int i, j;
+    for (i = 0; i < r; i++)
+        for (j = 0; j < c; j++)
+            sum[i][j] = a[i][j] + b[i][j];
+}
+
+void multiplyMatrix(int a[10][10], int b[10][10], int p[10][10], int r1, int c1, int c2)
+{
+    int i, j, k;
+    for (i = 0; i < r1; i++)
+    {
+        for (j = 0; j < c2; j++)
+        {
+            p[i][j] = 0;
+            for (k = 0; k < c1; k++)
+                p[i][j] = p[i][j] + a[i][k] * b[k][j];
+        }
+    }
+}
+
+void transposeMatrix(int a[10][10], int t[10][10], int r, int c)
+{
+    int i, j;
+    for (i = 0; i < r; i++)
+        for (j = 0; j < c; j++)
+            t[j][i] = a[i][j];
+}
+
+int main()
+{
+    int a[10][10], b[10][10], result[10][10];
+    int r1, c1, r2, c2, choice;
+
+    printf("----- MATRIX OPERATIONS -----\n");
+    printf("1. Addition\n");
+    printf("2. Multiplication\n");
+    printf("3. Transpose\n");
+    printf("Enter your choice: ");
+    scanf("%d", &choice);
+
+    if (choice < 1 || choice > 3)
+    {
+        printf("Invalid choice\n");
+        return 0;
+    }
+
+    printf("Enter rows and columns of first matrix (max 10): ");
+    scanf("%d %d", &r1, &c1);
+    if (r1 < 1 || r1 > 10 || c1 < 1 || c1 > 10)
+    {
+        printf("Size must be from 1 to 10\n");
+        return 0;
+    }
+    readMatrix(a, r1, c1);
+
+    if (choice == 3)
+    {
+        transposeMatrix(a, result, r1, c1);
+        printf("Transpose:\n");
+        printMatrix(result, c1, r1);
+        return 0;
+    }
+
+    printf("Enter rows and columns of second matrix (max 10): ");
+    scanf("%d %d", &r2, &c2);
+    if (r2 < 1 || r2 > 10 || c2 < 1 || c2 > 10)
+    {
+        printf("Size must be from 1 to 10\n");
+        return 0;
+    }
+    readMatrix(b, r2, c2);
+
+    switch (choice)
+    {
+        case 1:
+            if (r1 != r2 || c1 != c2)
+                printf("Addition not possible, sizes must be same\n");
+            else
+            {
+                addMatrix(a, b, result, r1, c1);
+                printf("Sum:\n");
+                printMatrix(result, r1, c1);
+            }
+            break;
+        case 2:
+            if (c1 != r2)
+                printf("Multiplication not possible, c1 must equal r2\n");
+            else
+            {
+                multiplyMatrix(a, b, result, r1, c1, c2);
+                printf("Product:\n");
+                printMatrix(result, r1, c2);
+            }
+            break;
+    }
+
+    return 0;
+}
